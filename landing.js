@@ -1,5 +1,3 @@
-$('#maps').onclick=()=>focusMode(true)
-$('#guide').onclick=()=>{ $('.labLink').click(); $('#bar [data-do="Guide"]').click() }
 document.querySelectorAll('[data-region]').forEach(el=>el.onclick=()=>{
  choose(Number(el.dataset.region))
  focusMode(true)
@@ -29,10 +27,3 @@ $('#pair').onclick=()=>focusMode(true)
 $('#less').onclick=()=>setZoom(zoom/2)
 $('#more').onclick=()=>setZoom(zoom*2)
 $('#resetZoom').onclick=()=>setZoom(1)
-$('#menu').onclick=()=>{
- show('GeoShift',['home','maps','cases','about','guide'].map(key=>'<button data-menu="'+key+'">'+$('#'+key).textContent+'</button>').join('')+'<button class="labLink">Analysis ↗</button>')
- document.querySelectorAll('[data-menu]').forEach(el=>el.onclick=()=>{
-  dialog.close()
-  $('#'+el.dataset.menu).click()
- })
-}

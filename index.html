@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="farm.png" as="image" fetchpriority="high"><title>GeoShift — Earth in transition</title>
-<link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="landing.css?v=11"><link rel="stylesheet" href="theme.css?v=11"><link rel="stylesheet" href="workspace.css?v=11"></head>
+<link rel="stylesheet" href="style.css?v=13"><link rel="stylesheet" href="landing.css?v=13"><link rel="stylesheet" href="theme.css?v=13"><link rel="stylesheet" href="workspace.css?v=13"><meta name="description" content="Explore four NASA satellite time series, compare image pairs and inspect estimates of land and water change."><link rel="stylesheet" href="site.css?v=13"></head>
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol></svg>
-<main>
+<main id="overview">
 <div class="map"><img id="before" alt=""><img id="after" alt=""></div>
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M1 13 20 3l19 10-19 10zm0 7 5-2.7L20 25l14-7.7 5 2.7-19 10zm0 7 5-2.7L20 32l14-7.7 5 2.7-19 10z"/></svg>GeoShift</a>
-<nav><button id="home">Overview</button><button id="maps">Map</button><button id="cases">Regions <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button><button id="about">About</button><button id="guide">Guide</button></nav>
+<header><a class="brand" href="#overview"><svg viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M1 13 20 3l19 10-19 10zm0 7 5-2.7L20 25l14-7.7 5 2.7-19 10zm0 7 5-2.7L20 32l14-7.7 5 2.7-19 10z"/></svg>GeoShift</a>
+<nav><button id="home">Overview</button><button id="maps">Atlas</button><button id="cases">Regions <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button><button id="about">How it works</button><button id="guide">Reports</button></nav>
 <div class="tools"><button class="labLink"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></svg>Analysis</button><button id="launch">Open explorer <svg><use href="#arrow"/></svg></button><button id="menu" aria-label="Menu">☰</button></div></header>
 <div class="landing">
 <svg class="canvas" viewBox="0 0 736 552" preserveAspectRatio="none" aria-hidden="true">
@@ -43,7 +43,58 @@
 <footer><button id="place"><svg><use href="#pin"/></svg><span aria-live="polite"><strong></strong><em></em></span></button>
 <div id="picker"><button aria-label="Previous location" class="round"><svg><use href="#arrow"/></svg></button><div id="thumbs"></div><button aria-label="Next location" class="round"><svg><use href="#arrow"/></svg></button></div></footer>
 </main>
+<div id="website">
+<div class="dock"><a href="#overview" class="brand" aria-label="GeoShift home"></a>
+<div class="dockLinks"><a href="#regions">Regions</a><a href="#atlas">Atlas</a><a href="#method">Method</a><a href="#reports">Reports</a><a href="#faq">FAQ</a></div>
+<button class="labLink solid">Start analysis ↗</button><button id="dockMenu" aria-label="Site menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+<div class="block study" id="regions">
+<div class="intro"><div><small>Regional studies</small><h2>One place, two dates.</h2></div>
+<p>Move the divider to see what changed. Select a region to explore a different landscape.</p></div>
+<div id="studyTabs" aria-label="Regional studies"></div>
+<div class="studyGrid">
+<div class="swipe"><img id="oldPhoto" alt=""><img id="newPhoto" alt=""><div class="swipeLine"><span>‹　›</span></div><div class="oldTag"></div><div class="newTag"></div><input type="range" id="reveal" min="0" max="100" value="50" aria-label="Reveal earlier image"></div>
+<div class="story" aria-live="polite"></div>
+</div></div>
+<div class="block" id="atlas">
+<div class="intro"><div><small>Region atlas</small><h2>Where change happens.</h2></div><p>Choose a numbered location to open its study. Pins mark approximate locations, not image boundaries.</p></div>
+<div class="atlasLayout"><div class="world" role="group" aria-label="Map of the four study locations"><span>Natural Earth · 1:110m</span></div><div id="atlasList"></div></div>
+</div>
+<div class="methodBand" id="method"><div class="block">
+<div class="intro"><div><small>How GeoShift works</small><h2>From images to estimates.</h2></div><p>GeoShift helps researchers, planners and communities find places worth investigating on the ground.</p></div>
+<div class="process">
+<div><div class="processArt align"><img loading="lazy" src="data/cityA.jpg" alt=""><img loading="lazy" src="data/cityB.jpg" alt=""></div><h3>01　Align the images</h3><p>OpenCV matches landmarks across two dates. We use those matches to align the images and measure the remaining error.</p></div>
+<div><div class="processArt classify"><img loading="lazy" src="data/cropB.jpg" alt=""><img loading="lazy" src="data/crop0.png" alt="New green field candidates"></div><h3>02　Detect changes</h3><p>Rules tuned to each scene identify changes in color and texture. Switch individual layers on and off to inspect the original imagery.</p></div>
+<div><div class="processArt verify"><img loading="lazy" src="data/forestB.jpg" alt=""><div></div></div><h3>03　Check the result</h3><p>Scale bars convert pixel counts to approximate areas. Each primary layer is checked against 24 visually labeled points.</p></div>
+</div>
+<div class="science"><h3>Data and validation</h3><p>These small samples were labeled by an AI assistant. They do not establish accuracy across the whole scene. Choose a NASA source or inspect the results for each region.</p>
+<div id="dataRows"></div><a href="ANALYSIS.md" download>Download technical notes ↓</a></div>
+</div></div>
+<div id="reports" class="block">
+<div class="intro"><div><small>Workspace</small><h2>Your research desk.</h2></div>
+<div class="deskActions"><button data-desk="History">Scan history</button><button data-desk="Watchlist">Watchlist</button></div></div>
+<div id="library"></div>
+<div class="customBanner"><div><small>Image comparison</small><h3>Have your own satellite images?</h3><p>Compare two aligned JPEG or PNG files privately in this browser.</p></div><button class="solid" data-desk="Custom">Choose images ↗</button></div>
+</div>
+<div class="block questions" id="faq"><div><small>FAQ</small><h2>Good to know.</h2><button data-desk="Guide">Open the field guide ↗</button></div>
+<div>
+<details open><summary>Is this live satellite data?</summary><p>No. GeoShift uses four historical NASA image pairs from 1987 to 2018. Each study lists the acquisition dates and links to NASA. The homepage farm image is illustrative.</p></details>
+<details><summary>What does the estimated area mean?</summary><p>It is the approximate area of pixels matching the selected rules within the image crop. Clouds, seasons and shadows can produce false detections. Verify changes with independent imagery before making decisions.</p></details>
+<details><summary>Can I use my own imagery?</summary><p>Use Choose images in the research desk for a local pixel comparison. Files must have matching dimensions, scale and alignment. The category rules and reference labels apply only to the four prepared regions.</p></details>
+<details><summary>How do I save a report?</summary><p>Open a report and choose Print / Save PDF, text, or CSV. History and the watchlist are saved in this browser when storage is available. They do not sync across devices.</p></details>
+<details><summary>Does the watchlist send alerts?</summary><p>No. It bookmarks regions for review. Rechecking runs the same archived pair unless the source dataset changes.</p></details>
+</div></div>
+<div class="siteEnd" role="contentinfo"><div><a class="brand" href="#overview" aria-label="GeoShift home"></a><p>Satellite imagery from NASA Earth Observatory.<br>Land outlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth ↗</a></p></div><div><h3>Explore</h3><a href="#regions">Regional studies</a><a href="#atlas">World atlas</a><a href="#method">Data and methods</a></div><div><h3>Workspace</h3><button class="labLink">New scan</button><a href="#reports">Reports</a><button data-desk="Custom">Compare files</button></div><div><h3>Resources</h3><a href="#faq">FAQ</a><button data-desk="Guide">Field guide</button><a href="https://github.com/teamkanyaraasi7/GeoShift" target="_blank" rel="noopener">GitHub ↗</a></div><a class="backUp" href="#overview" aria-label="Back to top">↑</a></div>
+</div>
+<dialog id="localPair" aria-labelledby="pairTitle">
+<form method="dialog"><button aria-label="Close image comparison">×</button></form><small>Local comparison</small><h2 id="pairTitle">Compare your images</h2>
+<p>Choose two aligned PNG or JPEG images of the same area and dimensions. Files stay on this device. Use up to 20 megapixels per image.</p>
+<div class="files"><label>Earlier image<input id="fileA" type="file" accept="image/jpeg,image/png"></label><label>Later image<input id="fileB" type="file" accept="image/jpeg,image/png"></label></div>
+<div class="pairSettings"><label>Difference threshold <output id="cutValue">40</output><input id="cut" type="range" min="1" max="200" value="40"></label><label>Metres per original pixel (optional)<input type="number" min="0" step="any" id="gsd" placeholder="e.g. 10"></label></div>
+<p id="pairStatus" role="status">Choose both images to begin.</p>
+<div id="localOutput" hidden><div class="localFrames"><figure><canvas></canvas><figcaption>Earlier</figcaption></figure><figure><canvas></canvas><figcaption>Later</figcaption></figure><figure><canvas></canvas><figcaption>Flagged pixels in lime</figcaption></figure></div>
+<p>Flags pixels where the average absolute RGB difference reaches the threshold (1–200 out of 255). Lighting and misalignment also affect the result. No land-cover class is inferred.</p>
+<button class="solid" id="saveMask">Download overlay ↓</button></div></dialog>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><article></article></dialog>
-<dialog id="lab" aria-label="GeoShift analysis"><div id="bar"></div><div id="work"></div></dialog><script src="app.js?v=11"></script><script src="data/vision.js"></script><script src="cover.js?v=11"></script><script src="lab.js?v=11"></script><script src="landing.js?v=11"></script></body></html>
+<dialog id="lab" aria-label="GeoShift analysis"><div id="bar"></div><div id="work"></div></dialog><script src="app.js?v=13"></script><script src="data/vision.js"></script><script src="cover.js?v=13"></script><script src="lab.js?v=13"></script><script src="landing.js?v=13"></script><script src="site.js?v=13"></script><script src="local-pair.js?v=13"></script><script src="platform-links.js"></script></body></html>
 
 

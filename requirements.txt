@@ -1,0 +1,9 @@
+numpy>=2
+pillow
+rasterio>=1.4
+pyproj
+shapely>=2
+reportlab
+opencv-python
+fastapi
+uvicorn

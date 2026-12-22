@@ -34,7 +34,7 @@ function setup(){
  <div class="configuration"><div><h3>Scan detail</h3><p>Based on registered NASA imagery</p></div>
  <div class="modePicker">${button('quick','Quick<span>1 in 16 pixels</span>',deep?'':'on')}${button('deep','Detailed<span>Every pixel</span>',deep?'on':'')}</div>
  <div class="runActions">${button('batch','Scan all four')}${button('run','Run analysis →','primary')}</div></div>
- <details><summary>What the scan measures</summary><p>GeoShift estimates changed areas using masks prepared with OpenCV. Quick samples every fourth row and column. Detailed counts every eligible pixel. Cloud cover, timing and image alignment affect both modes.</p></details>`,'Scan','setup')
+ <button class="openLocal">Compare your own aligned images ↗</button><details><summary>What the scan measures</summary><p>GeoShift estimates changed areas using masks prepared with OpenCV. Quick samples every fourth row and column. Detailed counts every eligible pixel. Cloud cover, timing and image alignment affect both modes.</p></details>`,'Scan','setup')
 }
 const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'No samples'
 const score=r=>pct(r.changed,r.total)
@@ -129,6 +129,7 @@ function download(csv){
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 lab.onclick=e=>{
+ if(e.target.closest('.openLocal')){desk('Custom');return}
  const action=e.target.closest('[data-do]')?.dataset.do
  if(!action)return
  const id=Number(action.match(/\d+$/)?.[0])
