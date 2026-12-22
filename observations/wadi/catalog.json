@@ -1,0 +1,46 @@
+{
+  "name": "Wadi As-Sirhan",
+  "country": "Saudi Arabia",
+  "obs": [
+    {
+      "id": "S2B_37RDP_20190222_0_L2A",
+      "date": "2019-02-22",
+      "cloud": 0.019496,
+      "epsg": 32637,
+      "x": 420440,
+      "y": 3379540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/R/DP/2019/2/S2B_37RDP_20190222_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_37RDP_20220328_0_L2A",
+      "date": "2022-03-28",
+      "cloud": 7.9e-05,
+      "epsg": 32637,
+      "x": 420440,
+      "y": 3379540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/R/DP/2022/3/S2B_37RDP_20220328_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2A_37RDP_20250316_0_L2A",
+      "date": "2025-03-16",
+      "cloud": 0.000171,
+      "epsg": 32637,
+      "x": 420440,
+      "y": 3379540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/R/DP/2025/3/S2A_37RDP_20250316_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2C_37RDP_20260302_0_L2A",
+      "date": "2026-03-02",
+      "cloud": 0.001672,
+      "epsg": 32637,
+      "x": 420440,
+      "y": 3379540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/R/DP/2026/3/S2C_37RDP_20260302_0_L2A",
+      "offset": 0
+    }
+  ]
+}
