@@ -1,0 +1,46 @@
+{
+  "name": "Rond\u00f4nia",
+  "country": "Brazil",
+  "obs": [
+    {
+      "id": "S2A_20LLP_20190804_0_L2A",
+      "date": "2019-08-04",
+      "cloud": 0.615493,
+      "epsg": 32720,
+      "x": 397280,
+      "y": 8879540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/LP/2019/8/S2A_20LLP_20190804_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2A_20LLP_20220709_0_L2A",
+      "date": "2022-07-09",
+      "cloud": 0.001136,
+      "epsg": 32720,
+      "x": 397280,
+      "y": 8879540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/LP/2022/7/S2A_20LLP_20220709_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_20LLP_20250708_0_L2A",
+      "date": "2025-07-08",
+      "cloud": 0.000331,
+      "epsg": 32720,
+      "x": 397280,
+      "y": 8879540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/LP/2025/7/S2B_20LLP_20250708_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2C_20LLP_20260817_0_L2A",
+      "date": "2026-08-17",
+      "cloud": 0.000694,
+      "epsg": 32720,
+      "x": 397280,
+      "y": 8879540,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/L/LP/2026/8/S2C_20LLP_20260817_0_L2A",
+      "offset": 0
+    }
+  ]
+}
