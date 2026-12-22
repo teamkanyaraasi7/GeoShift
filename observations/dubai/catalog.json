@@ -1,0 +1,46 @@
+{
+  "name": "Dubai coast",
+  "country": "United Arab Emirates",
+  "obs": [
+    {
+      "id": "S2A_40RCN_20190305_0_L2A",
+      "date": "2019-03-05",
+      "cloud": 0.448119,
+      "epsg": 32640,
+      "x": 305120,
+      "y": 2784660,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/CN/2019/3/S2A_40RCN_20190305_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_40RCN_20220314_0_L2A",
+      "date": "2022-03-14",
+      "cloud": 0.021226,
+      "epsg": 32640,
+      "x": 305120,
+      "y": 2784660,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/CN/2022/3/S2B_40RCN_20220314_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_40RCN_20250318_0_L2A",
+      "date": "2025-03-18",
+      "cloud": 0.022714,
+      "epsg": 32640,
+      "x": 305120,
+      "y": 2784660,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/CN/2025/3/S2B_40RCN_20250318_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_40RCN_20260221_1_L2A",
+      "date": "2026-02-21",
+      "cloud": 0.031496,
+      "epsg": 32640,
+      "x": 305120,
+      "y": 2784660,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/R/CN/2026/2/S2B_40RCN_20260221_1_L2A",
+      "offset": 0
+    }
+  ]
+}

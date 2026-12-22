@@ -1,0 +1,46 @@
+{
+  "name": "Aral Sea",
+  "country": "Kazakhstan",
+  "obs": [
+    {
+      "id": "S2B_40TFR_20190823_1_L2A",
+      "date": "2019-08-23",
+      "cloud": 0.451615,
+      "epsg": 32640,
+      "x": 620480,
+      "y": 5018080,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/T/FR/2019/8/S2B_40TFR_20190823_1_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_40TFR_20220817_0_L2A",
+      "date": "2022-08-17",
+      "cloud": 0.733996,
+      "epsg": 32640,
+      "x": 620480,
+      "y": 5018080,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/T/FR/2022/8/S2B_40TFR_20220817_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2B_40TFR_20250722_0_L2A",
+      "date": "2025-07-22",
+      "cloud": 0.509353,
+      "epsg": 32640,
+      "x": 620480,
+      "y": 5018080,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/T/FR/2025/7/S2B_40TFR_20250722_0_L2A",
+      "offset": 0
+    },
+    {
+      "id": "S2C_40TFR_20260719_0_L2A",
+      "date": "2026-07-19",
+      "cloud": 0.447212,
+      "epsg": 32640,
+      "x": 620480,
+      "y": 5018080,
+      "base": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/40/T/FR/2026/7/S2C_40TFR_20260719_0_L2A",
+      "offset": 0
+    }
+  ]
+}

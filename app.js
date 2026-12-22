@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
+const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog:not(#localPair)')
 const scenes=[
 ['data/forest','Rondônia, Brazil','Deforestation','2000','2012','amazon-deforestation','Roads open access to the forest. Branching clearings spread along them as land is converted to farms and pasture, fragmenting wildlife habitat. White patches in the earlier image are clouds.'],
 ['data/sea','Aral Sea','Water loss','2000','2018','aral-sea','Irrigation diverted rivers that fed the sea. As the shoreline receded, exposed lakebed became a source of salty dust.'],
@@ -48,10 +48,14 @@ function setZoom(next){
  $('#less').disabled=zoom===1
  $('#more').disabled=zoom===4
 }
+let homeScroll=0
 function focusMode(on){
+ const wasOpen=main.classList.contains('focus')
+ if(on&&!wasOpen)homeScroll=scrollY
  $('.mapTools').hidden=!on
  setZoom(1)
  stop();main.classList.toggle('focus',on)
+ if(wasOpen!==on)window.scrollTo({top:on?0:homeScroll,behavior:'instant'})
  $('aside').hidden=!on
  $('#launch').innerHTML=on?'Exit explorer ×':'Open explorer <svg><use href="#arrow"/></svg>'
  split(on||mobile()?50:66)
@@ -94,12 +98,6 @@ $('#place').onclick=$('#details').onclick=()=>{
  let [,name,type,a,b,url,desc]=scenes[current]
  show(name,'<img class="sceneCover" src="'+scenes[current][0]+'B.jpg" alt=""><small>'+type+' · '+a+' – '+b+'</small><p>'+desc+'</p><a target="_blank" rel="noopener" href="'+source(current)+'">NASA Earth Observatory ↗</a>')
 }
-$('#about').onclick=()=>show('About GeoShift','<p>GeoShift helps planners, researchers and communities see how cities, farms, forests and water bodies change over time.</p><p>Drag the divider to compare satellite images. Use the zoom controls to inspect the center of the scene. Select a location name for its environmental context and NASA source. The explorer shows registered crops of NASA imagery, including false-color scenes. Select Analysis to inspect estimated areas and validation.</p>')
-$('#cases').onclick=()=>{
- show('Explore regions',scenes.map((s,i)=>'<button data-case="'+i+'"><img alt="" src="'+s[0]+'B.jpg">'+s[2]+' · '+s[1]+'</button>').join('')+'<button class="labLink">Analysis ↗</button><button id="info">About GeoShift</button>')
- document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{dialog.close();choose(+el.dataset.case);focusMode(true)})
- $('#info').onclick=()=>{dialog.close();$('#about').click()}
-}
-document.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!lab.open)focusMode(false)}
+document.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!lab.open&&!$('#localPair').open)focusMode(false)}
 choose(0)
 
